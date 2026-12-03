@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Card Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f4f8;
+      margin: 0;
+      text-align: center;
+    }
+    h1 {
+      color: darkblue;
+      margin: 25px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background-color: white;
+      width: 250px;
+      min-height: 300px;
+      padding: 20px;
+      margin: 10px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+    }
+    .card h2 {
+      color: #253f68;
+    }
+    .card p {
+      font-size: 16px;
+      color: #555;
+    }
+    .price {
+      color: green;
+      font-weight: bold;
+      font-size: 20px;
+    }
+    button {
+      background-color: #253f68;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #4169a0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Our Products &amp; Services</h1>
+
+  <main class="container">
+    <article class="card">
+      <h2>Web Development</h2>
+      <p>Learn HTML, CSS and JavaScript to build modern websites.</p>
+      <p class="price">&#8377;999</p>
+      <button type="button">View Details</button>
+    </article>
+
+    <article class="card">
+      <h2>Python Programming</h2>
+      <p>Learn Python programming from beginner to advanced.</p>
+      <p class="price">&#8377;1499</p>
+      <button type="button">View Details</button>
+    </article>
+
+    <article class="card">
+      <h2>Graphic Design</h2>
+      <p>Learn creative design, graphics and editing skills.</p>
+      <p class="price">&#8377;799</p>
+      <button type="button">View Details</button>
+    </article>
+  </main>
+</body>
+</html>

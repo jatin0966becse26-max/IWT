@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Student Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+    header, footer {
+      background: #253f68;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    nav {
+      background: #344f78;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #e5a000;
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+    .skip-link:focus {
+      left: 10px;
+      top: 10px;
+      background: white;
+      padding: 10px;
+      z-index: 10;
+    }
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #253f68;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #4169a0;
+    }
+    #message {
+      color: #176b35;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">
+    Skip to Main Content
+  </a>
+
+  <header>
+    <h1>College Student Portal</h1>
+    <p>Accessible Learning Platform</p>
+  </header>
+
+  <nav aria-label="Main Navigation">
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="main">
+    <section id="home">
+      <h2>Welcome Students</h2>
+      <img src="https://placehold.co/300x150/png" alt="Placeholder banner for the student portal" width="300" height="150">
+      <p>Welcome to our student portal. Explore courses and submit feedback.</p>
+    </section>
+
+    <section id="courses">
+      <h2>Available Courses</h2>
+      <article>
+        <h3>Computer Science Engineering</h3>
+        <p>Learn programming and technology.</p>
+      </article>
+      <article>
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS and JavaScript.</p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <h2>Student Feedback Form</h2>
+      <form id="feedbackForm">
+        <label for="name">
+          Full Name (Required):
+        </label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+
+        <label for="email">
+          Email Address (Required):
+        </label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+
+        <label for="feedback">
+          Your Feedback (Required):
+        </label>
+        <textarea id="feedback" name="feedback" rows="4" required></textarea>
+
+        <button type="submit">
+          Submit Feedback
+        </button>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 College Student Portal</p>
+  </footer>
+
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("message").textContent = "Feedback submitted successfully!";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive News Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+    }
+    header {
+      background-color: #253f68;
+      color: white;
+      text-align: center;
+      padding: 3vh 2vw;
+    }
+    header h1 {
+      font-size: 2.5rem;
+    }
+    nav {
+      background-color: #344f78;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .news-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2vw;
+      width: 90%;
+      margin: 2rem auto;
+    }
+    .news-card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px #ccc;
+    }
+    .news-card h2 {
+      color: #253f68;
+      font-size: 1.4rem;
+    }
+    .news-card p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    footer {
+      background-color: #253f68;
+      color: white;
+      text-align: center;
+      padding: 2vh;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .news-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .news-container {
+        grid-template-columns: 1fr;
+        width: 95%;
+      }
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      header h1 {
+        font-size: 1.6rem;
+      }
+      .news-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily News Portal</h1>
+    <p>Latest News and Updates</p>
+  </header>
+
+  <nav aria-label="Main Navigation">
+    <a href="#home">Home</a>
+    <a href="#technology">Technology</a>
+    <a href="#sports">Sports</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <main class="news-container" id="home">
+    <article class="news-card" id="technology">
+      <h2>Technology News</h2>
+      <p>Artificial Intelligence is transforming industries with new innovations.</p>
+    </article>
+
+    <article class="news-card" id="sports">
+      <h2>Sports News</h2>
+      <p>Sports events bring excitement and entertainment to fans.</p>
+    </article>
+
+    <article class="news-card" id="education">
+      <h2>Education News</h2>
+      <p>Online learning platforms are improving access to education.</p>
+    </article>
+
+    <article class="news-card">
+      <h2>Business News</h2>
+      <p>Digital businesses are growing with modern technologies.</p>
+    </article>
+
+    <article class="news-card">
+      <h2>Health News</h2>
+      <p>Healthy habits and regular exercise improve overall well-being.</p>
+    </article>
+
+    <article class="news-card">
+      <h2>Entertainment News</h2>
+      <p>Movies and music continue to entertain audiences worldwide.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Daily News Portal</p>
+  </footer>
+</body>
+</html>

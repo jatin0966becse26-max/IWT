@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Student Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #222;
+    }
+    header {
+      background-color: #253f68;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    nav {
+      background-color: #344f78;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 10px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+    section {
+      background-color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #253f68;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #4169a0;
+    }
+    #message {
+      color: green;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #253f68;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>College Student Portal</h1>
+    <p>Welcome to Chitkara University</p>
+  </header>
+
+  <nav aria-label="Main Navigation">
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#profile">Profile</a>
+    <a href="#feedback">Feedback</a>
+  </nav>
+
+  <main>
+    <section id="home">
+      <h2>Welcome Student!</h2>
+      <p>Access your courses, profile and college information easily.</p>
+      <a href="#courses">
+        <button type="button">View Courses</button>
+      </a>
+    </section>
+
+    <section id="courses">
+      <h2>Available Courses</h2>
+      <ul>
+        <li>Computer Science Engineering</li>
+        <li>Artificial Intelligence</li>
+        <li>Web Development</li>
+      </ul>
+    </section>
+
+    <section id="profile">
+      <h2>Student Profile</h2>
+      <form id="profileForm">
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="course">Select Course:</label>
+        <select id="course" required>
+          <option value="">Choose Course</option>
+          <option>CSE</option>
+          <option>AI</option>
+          <option>Web Development</option>
+        </select>
+
+        <button type="submit">Save Profile</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section id="feedback">
+      <h2>Student Feedback</h2>
+      <form id="feedbackForm">
+        <label for="comments">Your Feedback:</label>
+        <textarea id="comments" rows="4" required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+      </form>
+      <p id="feedbackMessage" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 College Student Portal</p>
+  </footer>
+
+  <script>
+    document.getElementById("profileForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("message").textContent = "Profile saved successfully!";
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      document.getElementById("feedbackMessage").textContent = "Thank you for your feedback!";
+      document.getElementById("feedbackMessage").style.color = "green";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
