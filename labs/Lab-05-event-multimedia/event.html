@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Experiment 5: College event webpage with images, audio and video -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Fest 2026 | College Event</title>
+</head>
+
+<body>
+  <h1>Tech Fest 2026</h1>
+  <p>Annual technical festival of the Department of CSE.
+     Date: <time datetime="2026-11-20">20 November 2026</time></p>
+
+  <!-- IMAGE: banner with src, alt, width and height -->
+  <img src="images/banner.jpg" alt="Tech Fest 2026 event banner"
+       width="700" height="200">
+
+  <!-- IMAGES with figure and figcaption -->
+  <h2>Event Gallery</h2>
+  <figure>
+    <img src="images/coding.jpg" alt="Students in coding contest"
+         width="220" height="150">
+    <img src="images/robotics.jpg" alt="Robotics model display"
+         width="220" height="150">
+    <img src="images/webdesign.jpg" alt="Web design competition"
+         width="220" height="150">
+    <figcaption>Fig. 1: Coding Contest, Robotics and Web Design
+                events</figcaption>
+  </figure>
+
+  <!-- IMAGE AS A LINK -->
+  <p>Click the image to open the poster:</p>
+  <a href="images/poster.jpg" target="_blank">
+    <img src="images/poster.jpg" alt="Tech Fest poster" width="120">
+  </a>
+
+  <!-- AUDIO: controls and loop, two source formats -->
+  <h2>Event Theme Music</h2>
+  <audio controls loop>
+    <source src="media/theme.mp3" type="audio/mpeg">
+    <source src="media/theme.ogg" type="audio/ogg">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <!-- VIDEO: width, height, controls, muted and poster -->
+  <h2>Event Highlights Video</h2>
+  <video width="480" height="270" controls muted
+         poster="images/poster.jpg">
+    <source src="media/highlights.mp4" type="video/mp4">
+    <source src="media/highlights.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+
+  <hr>
+  <p>&copy; 2026 Department of CSE, Chitkara University</p>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+/* Custom styles for the mini project (used along with Bootstrap) */
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: 10px;
+  top: -60px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: #ffc107;
+  color: #000000;
+}
+.skip-link:focus { top: 10px; }
+
+/* Hero: background image with dark overlay */
+.hero {
+  min-height: 70vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.55)), url("../images/hero.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Card hover effects using transform and transition */
+.program-card,
+.event-card {
+  border-top: 4px solid #0d6efd;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.program-card:hover,
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Keep section headings visible below the sticky navbar */
+section { scroll-margin-top: 70px; }
+
+.form-box { max-width: 700px; }
+
+/* Smaller hero text on mobile phones */
+@media (max-width: 576px) {
+  .hero { min-height: 55vh; }
+  .hero .display-5 { font-size: 1.8rem; }
+}

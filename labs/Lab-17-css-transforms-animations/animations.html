@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Experiment 17: CSS transforms, transitions and animations -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Fest 2026 | CSS Animations</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif;
+           background: #f5f5f5; text-align: center; }
+
+    /* KEYFRAME ANIMATION 1: banner slides in from the left */
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+    .banner { background: linear-gradient(90deg, #311b92, #c62828);
+              color: white; padding: 25px;
+              animation: slideIn 1.2s ease-out; }
+    .banner h1 { margin: 0; }
+
+    /* KEYFRAME ANIMATION 2: badge pulses forever */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.15); }
+    }
+    .badge { display: inline-block; margin-top: 10px;
+             background: #ffd54f; color: #311b92; padding: 6px 16px;
+             border-radius: 20px; font-weight: bold;
+             animation: pulse 1.5s ease-in-out infinite; }
+
+    /* TRANSITION + TRANSFORM on images (zoom and rotate on hover) */
+    .gallery img { width: 220px; height: 150px; margin: 15px;
+                   border-radius: 10px;
+                   transition: transform 0.5s ease, box-shadow 0.5s; }
+    .gallery img:hover { transform: scale(1.15) rotate(-3deg);
+                         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); }
+
+    /* TRANSITION on buttons (move up and change colour) */
+    .btn { padding: 12px 28px; margin: 10px; border: none;
+           border-radius: 25px; background: #1565c0; color: white;
+           font-size: 16px; cursor: pointer;
+           transition: transform 0.3s, background-color 0.3s; }
+    .btn:hover { transform: translateY(-6px); background: #c62828; }
+
+    /* 3D TRANSFORM: card flips on hover */
+    .card { display: inline-block; width: 200px; height: 130px;
+            margin: 15px; perspective: 800px; }
+    .inner { position: relative; width: 100%; height: 100%;
+             transition: transform 0.8s; transform-style: preserve-3d; }
+    .card:hover .inner { transform: rotateY(180deg); }
+    .front, .back { position: absolute; inset: 0; border-radius: 10px;
+                    display: flex; align-items: center;
+                    justify-content: center; font-size: 18px;
+                    backface-visibility: hidden; }
+    .front { background: #00897b; color: white; }
+    .back { background: #fff3e0; color: #e65100;
+            transform: rotateY(180deg); }
+
+    /* 2D TRANSFORM functions */
+    .shapes div { display: inline-block; width: 90px; height: 60px;
+                  margin: 20px; line-height: 60px; color: white;
+                  background: #6a1b9a; }
+    .t1 { transform: translate(10px, 10px); }
+    .t2 { transform: rotate(20deg); }
+    .t3 { transform: scale(1.2); }
+    .t4 { transform: skew(15deg, 5deg); }
+
+    /* KEYFRAME ANIMATION 3: loading spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader { width: 40px; height: 40px; margin: 10px auto;
+              border: 5px solid #dddddd; border-top-color: #c62828;
+              border-radius: 50%; animation: spin 1s linear infinite; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <h1>Tech Fest 2026</h1>
+    <span class="badge">Registrations Open</span>
+  </div>
+
+  <h2>Event Gallery (hover on an image)</h2>
+  <div class="gallery">
+    <img src="images/coding.jpg" alt="Coding contest">
+    <img src="images/robotics.jpg" alt="Robotics show">
+    <img src="images/webdesign.jpg" alt="Web design event">
+  </div>
+
+  <button class="btn">Register</button>
+  <button class="btn">View Schedule</button>
+  <h2>Event Cards (hover to flip)</h2>
+  <div class="card"><div class="inner">
+    <div class="front">Coding Contest</div>
+    <div class="back">20 Nov, 10:00 AM</div></div></div>
+  <div class="card"><div class="inner">
+    <div class="front">Robotics Show</div>
+    <div class="back">21 Nov, 11:30 AM</div></div></div>
+
+  <h2>2D Transforms</h2>
+  <div class="shapes">
+    <div class="t1">translate</div><div class="t2">rotate</div>
+    <div class="t3">scale</div><div class="t4">skew</div>
+  </div>
+
+  <p>Loading results...</p>
+  <div class="loader"></div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Experiment 15: Responsive news portal with media queries -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta tag: needed for responsive design on mobiles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Times | Responsive News Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }                /* 1rem = 16px */
+    body { margin: 0; font-family: Arial, sans-serif; color: #222222; }
+
+    header { background-color: #0d47a1; color: white;
+             padding: 1rem 5%; }             /* relative units */
+    header h1 { margin: 0; font-size: 2rem; }
+    nav { display: flex; gap: 1.2rem; margin-top: 0.5rem; }
+    nav a { color: #bbdefb; text-decoration: none; font-size: 1rem; }
+
+    /* Viewport units: height and font change with screen size */
+    .breaking {
+      min-height: 30vh;
+      padding: 2rem 5%;
+      color: white;
+      background-image: linear-gradient(120deg, #b71c1c, #e65100);
+    }
+    .breaking h2 { font-size: 3.2vw; margin: 0 0 0.5em; }
+    .breaking p { font-size: 1.1rem; max-width: 60ch; }
+
+    .container { display: flex; gap: 2%; padding: 1.5rem 5%; }
+    .news { width: 70%; display: flex; flex-wrap: wrap; gap: 1rem; }
+    aside { width: 28%; background: #f1f5f9; padding: 1rem;
+            border-radius: 8px; }
+
+    article {
+      width: calc(50% - 0.5rem);             /* two cards per row */
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    article img { width: 100%; height: auto; display: block; }
+    article h3 { font-size: 1.15rem; margin: 0.6rem 0.8rem 0.3rem; }
+    article p { font-size: 0.95em; margin: 0 0.8rem 0.8rem;
+                color: #555555; }
+    .tag { display: inline-block; margin: 0.6rem 0.8rem 0;
+           font-size: 0.75rem; padding: 0.15em 0.6em;
+           background: #e3f2fd; color: #0d47a1; border-radius: 4px; }
+    aside li { margin-bottom: 0.6rem; }
+    footer { text-align: center; padding: 1rem; background: #eeeeee; }
+
+    /* Breakpoint 1: tablets (up to 992px wide) */
+    @media (max-width: 992px) {
+      .container { flex-direction: column; }
+      .news, aside { width: 100%; }
+      .breaking h2 { font-size: 4.5vw; }
+    }
+
+    /* Breakpoint 2: mobile phones (up to 600px wide) */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      nav { flex-wrap: wrap; gap: 0.8rem; }
+      .breaking { min-height: 25vh; }
+      .breaking h2 { font-size: 6.5vw; }
+      article { width: 100%; }               /* one card per row */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>&#128240; Campus Times</h1>
+    <nav>
+      <a href="#">Home</a><a href="#">Campus</a><a href="#">Tech</a>
+      <a href="#">Sports</a><a href="#">Events</a>
+    </nav>
+  </header>
+
+  <section class="breaking">
+    <h2>Tech Fest 2026 registrations are now open!</h2>
+    <p>Students can register for coding, robotics and web design
+       events through the student portal.</p>
+  </section>
+
+  <div class="container">
+    <main class="news">
+      <article>
+        <img src="images/news1.jpg" alt="Students in a coding contest"
+             width="600" height="320">
+        <span class="tag">Tech</span>
+        <h3>Coding contest sees record participation</h3>
+        <p>First-year students solved problems on arrays and loops.</p>
+      </article>
+      <article>
+        <img src="images/news2.jpg" alt="College football ground"
+             width="600" height="320">
+        <span class="tag">Sports</span>
+        <h3>Inter-department football final this Friday</h3>
+        <p>CSE and ECE teams will play the final match.</p>
+      </article>
+      <article>
+        <img src="images/news3.jpg" alt="College library"
+             width="600" height="320">
+        <span class="tag">Campus</span>
+        <h3>Library extends timings during exams</h3>
+        <p>The central library will stay open till 10 PM.</p>
+      </article>
+      <article>
+        <img src="images/news4.jpg" alt="Web design workshop"
+             width="600" height="320">
+        <span class="tag">Events</span>
+        <h3>Workshop on responsive web design</h3>
+        <p>Learn media queries and flexible layouts in one day.</p>
+      </article>
+    </main>
+
+    <aside>
+      <h3>Trending</h3>
+      <ul>
+        <li>Mid-semester exam date sheet released</li>
+        <li>New Wi-Fi zones added on campus</li>
+        <li>Photography club opens membership</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>&copy; 2026 Campus Times | Student News Portal</footer>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+/* Corrected stylesheet: css/style.css */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222222;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 30px;
+  background-color: #003366;
+  color: white;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 12px;
+  background-color: #e8eef5;
+}
+
+.nav a {
+  color: #003366;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.hero img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 30px;
+}
+
+.column {
+  width: 48%;
+}
+
+.notice {
+  padding: 8px 12px;
+  border-left: 4px solid #ff9800;
+  background-color: #fff3e0;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background-color: #eeeeee;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Experiment 7: Student Registration Form with HTML5 validation -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration with Validation</title>
+  <style> td { padding: 4px; } </style>
+</head>
+<body>
+  <h1>Student Registration Portal</h1>
+  <p>Fields marked * are required.</p>
+
+  <form action="/submit-form" method="post">
+    <fieldset>
+      <legend>Registration Details</legend>
+      <table>
+        <tr>
+          <td><label for="fname">First Name *</label></td>
+          <!-- required + pattern + minlength + maxlength -->
+          <td><input type="text" id="fname" name="fname" required
+                     pattern="[A-Za-z]+" minlength="2" maxlength="20"
+                     title="Only letters (A-Z), 2 to 20 characters"></td>
+        </tr>
+        <tr>
+          <td><label for="roll">Roll Number *</label></td>
+          <!-- pattern: exactly 10 digits -->
+          <td><input type="text" id="roll" name="roll" required
+                     pattern="[0-9]{10}" maxlength="10"
+                     title="Roll number must have exactly 10 digits"></td>
+        </tr>
+        <tr>
+          <td><label for="email">Email *</label></td>
+          <!-- type="email" checks the email format -->
+          <td><input type="email" id="email" name="email" required
+                     placeholder="name@example.com"></td>
+        </tr>
+        <tr>
+          <td><label for="phone">Mobile No. *</label></td>
+          <!-- type="tel" with pattern for 10-digit mobile number -->
+          <td><input type="tel" id="phone" name="phone" required
+                     pattern="[6-9][0-9]{9}"
+                     title="10-digit mobile number starting 6-9"></td>
+        </tr>
+        <tr>
+          <td><label for="pwd">Password *</label></td>
+          <!-- minlength and maxlength -->
+          <td><input type="password" id="pwd" name="pwd" required
+                     minlength="8" maxlength="16"></td>
+        </tr>
+        <tr>
+          <td><label for="age">Age *</label></td>
+          <!-- type="number" with min and max -->
+          <td><input type="number" id="age" name="age" required
+                     min="16" max="30"></td>
+        </tr>
+        <tr>
+          <td><label for="dob">Date of Birth</label></td>
+          <!-- date with min and max -->
+          <td><input type="date" id="dob" name="dob"
+                     min="1996-01-01" max="2010-12-31"></td>
+        </tr>
+        <tr>
+          <td>Gender *</td>
+          <td>
+            <input type="radio" id="male" name="gender" value="male"
+                   required> <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="course">Course *</label></td>
+          <td>
+            <select id="course" name="course" required>
+              <option value="">-- Select Course --</option>
+              <option value="cse">B.E. (CSE)</option>
+              <option value="ece">B.E. (ECE)</option>
+              <option value="me">B.E. (ME)</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="website">Website</label></td>
+          <!-- type="url" checks web address format -->
+          <td><input type="url" id="website" name="website"
+                     placeholder="https://example.com"></td>
+        </tr>
+        <tr>
+          <td><label for="address">Address *</label></td>
+          <td><textarea id="address" name="address" rows="2" cols="30"
+                required minlength="10" maxlength="200"></textarea></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">I confirm the details are correct *</label>
+          </td>
+        </tr>
+      </table>
+    </fieldset>
+    <p><input type="submit" value="Register">
+       <input type="reset" value="Clear"></p>
+  </form>
+</body>
+</html>

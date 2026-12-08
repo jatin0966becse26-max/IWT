@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- Experiment 9: Student Portal applying basic UI/UX principles -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Department of CSE</title>
+  <style>
+    /* Consistency: same font, colours and spacing on every part */
+    body { font-family: Arial, sans-serif; margin: 0;
+           background-color: #f4f6f8; color: #222222; }
+    header { background-color: #b30000; color: white;
+             padding: 12px 30px; }
+    header h1 { margin: 0; font-size: 26px; }
+    header p { margin: 4px 0 0; }
+
+    /* Clear navigation menu with highlighted current page */
+    nav { background-color: #333333; padding: 0 30px; }
+    nav a { display: inline-block; color: white; padding: 12px 16px;
+            text-decoration: none; }
+    nav a:hover { background-color: #555555; }
+    nav a.active { background-color: #f4f6f8; color: #b30000;
+                   font-weight: bold; }
+
+    main { padding: 15px 30px; }
+    section { background-color: white; padding: 12px 20px;
+              margin-bottom: 15px; border-radius: 6px;
+              border: 1px solid #dddddd; }
+    h2 { margin-top: 5px; color: #b30000; }
+    .cards { display: flex; gap: 15px; }
+    .card { flex: 1; border: 1px solid #dddddd; border-radius: 6px;
+            padding: 10px 15px; text-align: center; }
+    .card p.count { font-size: 28px; font-weight: bold; margin: 5px 0; }
+
+    /* Same button style everywhere */
+    .btn { background-color: #b30000; color: white; border: none;
+           padding: 8px 18px; border-radius: 4px; cursor: pointer;
+           font-size: 15px; display: inline-block;
+           text-decoration: none; }
+    .btn-secondary { background-color: #777777; }
+
+    /* Feedback messages */
+    .msg { padding: 10px 15px; border-radius: 4px; margin: 8px 0; }
+    .info { background-color: #e7f1ff;
+            border-left: 5px solid #1a73e8; }
+    .success { background-color: #e6f4ea;
+               border-left: 5px solid #188038; }
+    .error { background-color: #fce8e6;
+             border-left: 5px solid #d93025; }
+    .hidden { display: none; }
+
+    label { display: inline-block; width: 110px; }
+    input, select, textarea { padding: 6px; margin: 5px 0;
+                              width: 300px; font-size: 14px; }
+    .actions { margin: 8px 0 0 114px; }
+    footer { text-align: center; padding: 10px; color: #555555; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Student Portal</h1>
+    <p>Department of CSE, Chitkara University &nbsp;|&nbsp;
+       Welcome, <b>Jatin Sharma</b> (B.E. CSE)</p>
+  </header>
+
+  <nav>
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#courses">My Courses</a>
+    <a href="#notices">Notices</a>
+    <a href="#help">Help Desk</a>
+  </nav>
+
+  <main>
+    <!-- Info feedback message -->
+    <p class="msg info"><b>Info:</b> Lab practical files of Introduction
+       to Web Technologies must be submitted before the end of the
+       semester.</p>
+
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Courses</h3>
+          <p class="count">1</p>
+          <a href="#courses" class="btn">View Courses</a>
+        </div>
+        <div class="card">
+          <h3>Practicals Done</h3>
+          <p class="count">10</p>
+          <a href="#courses" class="btn">View List</a>
+        </div>
+        <div class="card">
+          <h3>Notices</h3>
+          <p class="count">2</p>
+          <a href="#notices" class="btn">Read Notices</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <h2>My Courses</h2>
+      <p><b>26CSE0106</b> - Introduction to Web Technologies<br>
+         Faculty: Dr. Abhishek Khanna</p>
+    </section>
+
+    <section id="notices">
+      <h2>Notices</h2>
+      <ul>
+        <li>Practical file format has been shared by the faculty.</li>
+        <li>Use semantic HTML5 elements in all webpages.</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>Help Desk</h2>
+      <p>Send your query. All fields are required.</p>
+      <!-- Feedback message area (filled by JavaScript) -->
+      <p id="formMessage" class="msg hidden"></p>
+
+      <form id="queryForm" novalidate>
+        <label for="sname">Name</label>
+        <input type="text" id="sname" placeholder="Your full name"><br>
+        <label for="semail">Email</label>
+        <input type="email" id="semail"
+               placeholder="name@example.com"><br>
+        <label for="topic">Topic</label>
+        <select id="topic">
+          <option value="">-- Select Topic --</option>
+          <option>Course Material</option>
+          <option>Practical File</option>
+          <option>Other</option>
+        </select><br>
+        <label for="query">Query</label>
+        <textarea id="query" rows="3"
+                  placeholder="Write your query here"></textarea><br>
+        <div class="actions">
+          <button type="submit" class="btn">Submit Query</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Student Portal | Department of CSE</footer>
+
+  <script>
+    // Show a clear feedback message after the form is submitted
+    const form = document.getElementById("queryForm");
+    const msg = document.getElementById("formMessage");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("sname").value.trim();
+      const email = document.getElementById("semail").value.trim();
+      const topic = document.getElementById("topic").value;
+      const query = document.getElementById("query").value.trim();
+
+      if (name === "" || email === "" || topic === "" || query === "") {
+        msg.className = "msg error";
+        msg.innerHTML = "<b>Error:</b> Please fill all the fields.";
+      } else if (!email.includes("@")) {
+        msg.className = "msg error";
+        msg.innerHTML = "<b>Error:</b> Please enter a valid email.";
+      } else {
+        msg.className = "msg success";
+        msg.innerHTML = "<b>Success:</b> Thank you, " + name +
+                        "! Your query has been submitted.";
+        form.reset();
+      }
+    });
+  </script>
+</body>
+
+</html>

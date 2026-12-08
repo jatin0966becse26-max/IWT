@@ -1,0 +1,68 @@
+/* External CSS file: style.css */
+
+/* Universal selector: applies to every element */
+* {
+  box-sizing: border-box;
+}
+
+/* Element selector */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;                    /* px: absolute unit */
+  line-height: 1.6;
+  margin: 0;
+  color: #333333;
+  background-color: #fdfdfd;
+}
+
+/* ID selector */
+#main-header {
+  background-color: darkslateblue;    /* named colour */
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;                 /* rem: relative to root font */
+}
+
+/* Class selector */
+.tagline {
+  font-size: 1.2em;                   /* em: relative to parent font */
+  font-weight: 300;
+  margin: 0;
+}
+
+/* Group selector */
+h1, h2 {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Same selector as internal CSS: the internal rule comes later */
+h2 {
+  color: navy;
+}
+
+main {
+  width: 80%;                         /* %: relative to parent width */
+  margin: 0 auto;
+}
+
+/* Descendant selector */
+main p {
+  color: #444444;
+  text-align: justify;
+}
+
+/* Typography and text styling */
+.upper { text-transform: uppercase; font-weight: bold; }
+.spaced { letter-spacing: 3px; }
+.shadow {
+  font-size: 1.3rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+.wavy { text-decoration: underline wavy #1a73e8; }
+
+footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: gray;
+  padding: 1rem;
+}

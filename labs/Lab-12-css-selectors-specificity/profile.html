@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Experiment 12: CSS selectors, specificity and inheritance -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | CSS Selectors</title>
+  <style>
+    /* INHERITANCE: font and colour of body pass to its children */
+    body {
+      font-family: Verdana, sans-serif;
+      color: #2c3e50;
+      margin: 20px 40px;
+    }
+
+    /* ELEMENT selector */
+    h2 { color: #8b0000; margin-top: 0; }
+
+    /* CLASS selector (border is NOT inherited by children) */
+    .card {
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin-bottom: 15px;
+    }
+
+    /* ID selector */
+    #name { color: #1a237e; font-size: 32px; margin: 0; }
+
+    /* ATTRIBUTE selectors */
+    a[target="_blank"] { color: darkgreen; font-weight: bold; }
+    input[type="email"] { border: 2px solid #1a73e8; padding: 4px; }
+    [title] { border-bottom: 1px dotted gray; cursor: help; }
+
+    /* COMBINED selectors */
+    .card p { margin: 6px 0; }               /* descendant */
+    ul > li { list-style-type: square; }     /* child */
+    h2 + p { font-style: italic; }           /* adjacent sibling */
+    p.highlight { background: #fff3cd; }     /* element + class */
+    h3, h4 { color: #555555; }               /* group */
+
+    /* SPECIFICITY: (ID, class, element) - higher value wins */
+    span { color: blue; }                    /* (0,0,1) */
+    .level { color: orange; }                /* (0,1,0) */
+    #best { color: purple; }                 /* (1,0,0) */
+
+    /* Force inheritance using the keyword "inherit" */
+    a.plain { color: inherit; }
+  </style>
+</head>
+
+<body>
+  <h1 id="name">Jatin Sharma</h1>
+  <p>B.E. (CSE), Semester 1 | Chitkara University, Punjab</p>
+
+  <div class="card">
+    <h2>About Me</h2>
+    <p>I am a first-year student learning web technologies.</p>
+    <p>Roll No.: <abbr title="University roll number">B.E. CSE</abbr>
+       | Group: G9</p>
+  </div>
+
+  <div class="card">
+    <h2>Skills</h2>
+    <p>Skills I am learning this semester:</p>
+    <ul>
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>Bootstrap</li>
+    </ul>
+    <p>Skill level:
+      <span>Beginner (element)</span>,
+      <span class="level">Intermediate (class)</span>,
+      <span class="level" id="best">HTML5 (ID wins)</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Email: <input type="email" placeholder="name@example.com"></p>
+    <p>University:
+      <a href="https://www.chitkara.edu.in/" target="_blank">
+        Chitkara University</a></p>
+    <p>This <a class="plain" href="#name">link inherits</a> the text
+       colour from its parent.</p>
+  </div>
+
+  <p class="highlight">Note: a selector with an ID beats a class, and a
+     class beats an element selector.</p>
+</body>
+
+</html>

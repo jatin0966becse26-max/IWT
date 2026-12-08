@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Experiment 19: Student portal using Bootstrap components -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Bootstrap</title>
+  <!-- Bootstrap 5.3.3 CSS (downloaded from getbootstrap.com) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+  <!-- NAVBAR: expands on large screens, collapses on small screens -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Student Portal</a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page"
+               href="#">Dashboard</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Courses</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Assignments</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h1 class="h3 mb-3">Dashboard</h1>
+    <div class="alert alert-info">
+      Welcome, <strong>Jatin Sharma</strong> (B.E. CSE) | Group G9
+    </div>
+
+    <!-- CARDS inside the GRID: 1 per row on mobile, 3 on desktop -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">My Courses</h5>
+            <p class="card-text">Introduction to Web Technologies
+               (26CSE0106)</p>
+            <a href="#" class="btn btn-primary">Open Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Practical File</h5>
+            <p class="card-text">24 experiments on HTML5, CSS3 and
+               Bootstrap.</p>
+            <a href="#" class="btn btn-success">View Progress</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Notices</h5>
+            <p class="card-text">Lab evaluation schedule has been
+               shared by the faculty.</p>
+            <a href="#" class="btn btn-outline-secondary">Read All</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM inside a card -->
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold">Submit Assignment</div>
+      <div class="card-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" id="title"
+                     placeholder="e.g. Experiment 19">
+            </div>
+            <div class="col-md-6">
+              <label for="subject" class="form-label">Subject</label>
+              <select class="form-select" id="subject">
+                <option selected>Introduction to Web Technologies</option>
+                <option>Programming in C</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="file" class="form-label">Upload File</label>
+              <input type="file" class="form-control" id="file">
+            </div>
+            <div class="col-12 form-check ms-1">
+              <input type="checkbox" class="form-check-input" id="ok">
+              <label class="form-check-label" for="ok">This is my own
+                work</label>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">
+                Submit</button>
+              <button type="reset" class="btn btn-outline-danger">
+                Clear</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white-50 text-center py-3">
+    &copy; 2026 Student Portal | Department of CSE
+  </footer>
+  <!-- Bootstrap JS (needed for the navbar toggle button) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

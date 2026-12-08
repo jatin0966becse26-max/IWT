@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Experiment 11: Inline, Internal and External CSS -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Basics | Web Technologies Club</title>
+
+  <!-- 1. EXTERNAL CSS: rules are written in a separate file -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 2. INTERNAL CSS: rules are written inside the <style> tag -->
+  <style>
+    h2 {
+      color: #8b0000;                          /* hex colour */
+      border-bottom: 2px solid rgb(139, 0, 0); /* rgb colour */
+      padding-bottom: 0.3em;                   /* em unit */
+    }
+    .note {
+      background-color: hsl(50, 100%, 90%);    /* hsl colour */
+      border-left: 5px solid orange;           /* named colour */
+      padding: 10px 15px;                      /* px unit */
+    }
+  </style>
+</head>
+
+<body>
+  <header id="main-header">
+    <h1>Web Technologies Club</h1>
+    <p class="tagline">Learning CSS step by step</p>
+  </header>
+
+  <main>
+    <h2>What is CSS?</h2>
+    <p>CSS (Cascading Style Sheets) describes how HTML elements are
+       displayed: their colours, fonts, spacing and layout.</p>
+
+    <h2>Three Ways to Add CSS</h2>
+    <ul>
+      <li><strong>Inline CSS</strong> - style attribute on a tag</li>
+      <li><strong>Internal CSS</strong> - &lt;style&gt; tag in head</li>
+      <li><strong>External CSS</strong> - separate .css file</li>
+    </ul>
+
+    <!-- 3. INLINE CSS: written in the style attribute of the tag -->
+    <p style="color: green; font-style: italic; font-size: 1.1rem;">
+      This paragraph is styled using inline CSS.
+    </p>
+
+    <p class="note">Inline CSS has the highest priority. Between internal
+       and external CSS, the rule that is written later wins.</p>
+
+    <h2>Typography and Text Styling</h2>
+    <p class="upper">text-transform: uppercase</p>
+    <p class="spaced">letter-spacing: 3px</p>
+    <p class="shadow">text-shadow on text</p>
+    <p class="wavy">text-decoration: underline wavy</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Web Technologies Club | Jatin Sharma</p>
+  </footer>
+</body>
+
+</html>

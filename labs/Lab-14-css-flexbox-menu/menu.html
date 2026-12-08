@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Experiment 14: Responsive food menu using CSS Flexbox -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cafe | Food Menu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif;
+           background-color: #fff8f0; }
+
+    /* Header: items in a row, space between, centred vertically */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #d84315;
+      color: white;
+    }
+    header h1 { margin: 0; font-size: 26px; }
+    nav { display: flex; gap: 20px; }
+    nav a { color: white; text-decoration: none; }
+
+    /* Category buttons: flex row with equal gaps */
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+    }
+    .categories span { padding: 6px 16px; border-radius: 20px;
+                       background-color: #ffccbc; }
+
+    /* Menu: wrapping flex container */
+    .menu {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;                 /* items move to next line */
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 20px 30px;
+    }
+
+    /* Each item: grow, shrink, basis 250px (flex sizing) */
+    .item {
+      flex: 1 1 250px;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;          /* contents in a column */
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+    .item .pic { font-size: 60px; text-align: center; padding: 15px;
+                 background-color: #ffe0b2; }
+    .item h3 { margin: 10px 15px 5px; }
+    .item p { margin: 0 15px; color: #666666; flex-grow: 1; }
+
+    /* Price row: price on left, button on right */
+    .item .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+    }
+    .price { font-weight: bold; color: #2e7d32; font-size: 18px; }
+    .bottom button { background: #d84315; color: white; border: none;
+                     padding: 6px 14px; border-radius: 5px; }
+
+    /* Small screens: header items stacked in a column */
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 8px; }
+      .categories { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>&#127860; Campus Cafe</h1>
+    <nav>
+      <a href="#">Menu</a>
+      <a href="#">Offers</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="categories">
+    <span>All</span><span>Snacks</span><span>Meals</span>
+    <span>Drinks</span><span>Desserts</span>
+  </div>
+
+  <main class="menu">
+    <div class="item">
+      <div class="pic">&#127828;</div>
+      <h3>Veg Burger</h3>
+      <p>Crispy veg patty with cheese and fresh vegetables.</p>
+      <div class="bottom"><span class="price">&#8377;99</span>
+        <button>Add</button></div>
+    </div>
+    <div class="item">
+      <div class="pic">&#127829;</div>
+      <h3>Margherita Pizza</h3>
+      <p>Classic pizza with tomato sauce and mozzarella.</p>
+      <div class="bottom"><span class="price">&#8377;249</span>
+        <button>Add</button></div>
+    </div>
+    <div class="item">
+      <div class="pic">&#127836;</div>
+      <h3>Hakka Noodles</h3>
+      <p>Stir-fried noodles with vegetables and sauces.</p>
+      <div class="bottom"><span class="price">&#8377;149</span>
+        <button>Add</button></div>
+    </div>
+    <div class="item">
+      <div class="pic">&#127791;</div>
+      <h3>Paneer Wrap</h3>
+      <p>Grilled paneer tikka rolled in a soft tortilla.</p>
+      <div class="bottom"><span class="price">&#8377;129</span>
+        <button>Add</button></div>
+    </div>
+    <div class="item">
+      <div class="pic">&#129380;</div>
+      <h3>Cold Coffee</h3>
+      <p>Chilled coffee blended with milk and ice cream.</p>
+      <div class="bottom"><span class="price">&#8377;89</span>
+        <button>Add</button></div>
+    </div>
+    <div class="item">
+      <div class="pic">&#127856;</div>
+      <h3>Chocolate Pastry</h3>
+      <p>Soft chocolate sponge layered with cream.</p>
+      <div class="bottom"><span class="price">&#8377;79</span>
+        <button>Add</button></div>
+    </div>
+  </main>
+</body>
+
+</html>

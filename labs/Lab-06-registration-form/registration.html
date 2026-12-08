@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Experiment 6: Student Registration Form using HTML5 form controls -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Portal</title>
+  <style> td { padding: 5px; } </style>
+</head>
+
+<body>
+  <h1>Student Registration Portal</h1>
+  <p>Please fill in your details to register for the semester.</p>
+  <hr>
+
+  <form action="/submit-form" method="post">
+
+    <!-- Group 1: Personal details -->
+    <fieldset>
+      <legend>Personal Details</legend>
+      <table>
+        <tr>
+          <td><label for="fname">First Name:</label></td>
+          <!-- Text field -->
+          <td><input type="text" id="fname" name="fname"
+                     placeholder="Enter first name" size="30"></td>
+        </tr>
+        <tr>
+          <td><label for="lname">Last Name:</label></td>
+          <td><input type="text" id="lname" name="lname"
+                     placeholder="Enter last name" size="30"></td>
+        </tr>
+        <tr>
+          <td><label for="pwd">Password:</label></td>
+          <!-- Password field -->
+          <td><input type="password" id="pwd" name="pwd" size="30"></td>
+        </tr>
+        <tr>
+          <td>Gender:</td>
+          <!-- Radio buttons: same name, only one can be selected -->
+          <td>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="dob">Date of Birth:</label></td>
+          <td><input type="date" id="dob" name="dob"></td>
+        </tr>
+      </table>
+    </fieldset>
+    <br>
+
+    <!-- Group 2: Course details -->
+    <fieldset>
+      <legend>Course Details</legend>
+      <table>
+        <tr>
+          <td><label for="course">Course:</label></td>
+          <!-- Dropdown list -->
+          <td>
+            <select id="course" name="course">
+              <option value="">-- Select Course --</option>
+              <option value="cse">B.E. (CSE)</option>
+              <option value="ece">B.E. (ECE)</option>
+              <option value="me">B.E. (ME)</option>
+              <option value="civil">B.E. (Civil)</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Languages Known:</td>
+          <!-- Checkboxes: more than one can be selected -->
+          <td>
+            <input type="checkbox" id="c" name="lang" value="c">
+            <label for="c">C</label>
+            <input type="checkbox" id="cpp" name="lang" value="cpp">
+            <label for="cpp">C++</label>
+            <input type="checkbox" id="java" name="lang" value="java">
+            <label for="java">Java</label>
+            <input type="checkbox" id="html" name="lang" value="html">
+            <label for="html">HTML</label>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="address">Address:</label></td>
+          <!-- Text area: multi-line input -->
+          <td><textarea id="address" name="address" rows="4" cols="35"
+                placeholder="Enter your address"></textarea></td>
+        </tr>
+      </table>
+    </fieldset>
+    <br>
+
+    <!-- Buttons -->
+    <input type="submit" value="Register">
+    <input type="reset" value="Clear">
+    <input type="button" value="Help">
+  </form>
+</body>
+
+</html>

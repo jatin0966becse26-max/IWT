@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Experiment 24: Mini Project - Department of CSE website -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Department of CSE website: programmes,
+        events, gallery and contact form. Mini project by Jatin Sharma.">
+  <meta name="author" content="Jatin Sharma">
+  <title>Department of CSE | Mini Project</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <!-- Bootstrap 5.3.3 CSS (downloaded from getbootstrap.com) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Responsive navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <img src="images/logo.png" alt="" width="36" height="36">
+        Department of CSE</a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#programmes">Programmes</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero section with background image (custom CSS) -->
+  <header class="hero text-white text-center d-flex align-items-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Department of Computer Science
+        and Engineering</h1>
+      <p class="lead">Learn. Build. Innovate.</p>
+      <a href="#programmes" class="btn btn-warning btn-lg me-2">
+        Explore Programmes</a>
+      <a href="#contact" class="btn btn-outline-light btn-lg">
+        Contact Us</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- About: two columns on desktop, one on mobile -->
+    <section id="about" class="container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <h2>About the Department</h2>
+          <p>The department prepares students for careers in software
+             development, web technologies and research through
+             project-based learning.</p>
+          <ul>
+            <li>Modern computer laboratories</li>
+            <li>Coding and web development clubs</li>
+            <li>Industry talks and workshops</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <img src="images/lab.webp" class="img-fluid rounded shadow"
+               width="600" height="320" loading="lazy"
+               alt="Students working in the computer laboratory">
+        </div>
+      </div>
+    </section>
+
+    <!-- Programmes: cards in a responsive grid -->
+    <section id="programmes" class="bg-light py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Programmes</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 program-card">
+              <div class="card-body">
+                <h3 class="h5 card-title">B.E. CSE</h3>
+                <p class="card-text">Four-year degree covering
+                   programming, data structures and web technologies.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 program-card">
+              <div class="card-body">
+                <h3 class="h5 card-title">Value-Added Courses</h3>
+                <p class="card-text">Short courses on web design,
+                   Python and cloud computing.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 program-card">
+              <div class="card-body">
+                <h3 class="h5 card-title">Projects and Internships</h3>
+                <p class="card-text">Hands-on projects with mentors
+                   from the department.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events: image cards with badges -->
+    <section id="events" class="container py-5">
+      <h2 class="text-center mb-4">Upcoming Events</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col"><div class="card h-100 event-card">
+          <img src="images/coding.webp" class="card-img-top" width="400"
+               height="213" loading="lazy" alt="Coding contest">
+          <div class="card-body">
+            <span class="badge bg-primary">20 Nov</span>
+            <h3 class="h6 mt-2">Coding Contest</h3></div>
+        </div></div>
+        <div class="col"><div class="card h-100 event-card">
+          <img src="images/robotics.webp" class="card-img-top" width="400"
+               height="213" loading="lazy" alt="Robotics show">
+          <div class="card-body">
+            <span class="badge bg-success">21 Nov</span>
+            <h3 class="h6 mt-2">Robotics Show</h3></div>
+        </div></div>
+        <div class="col"><div class="card h-100 event-card">
+          <img src="images/webdesign.webp" class="card-img-top"
+               width="400" height="213" loading="lazy"
+               alt="Web design competition">
+          <div class="card-body">
+            <span class="badge bg-danger">22 Nov</span>
+            <h3 class="h6 mt-2">Web Design</h3></div>
+        </div></div>
+        <div class="col"><div class="card h-100 event-card">
+          <img src="images/quiz.webp" class="card-img-top" width="400"
+               height="213" loading="lazy" alt="Technical quiz">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark">22 Nov</span>
+            <h3 class="h6 mt-2">Tech Quiz</h3></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- Contact form with Bootstrap validation styles -->
+    <section id="contact" class="bg-light py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <form id="contactForm" class="row g-3 mx-auto form-box"
+              novalidate>
+          <div class="col-md-6">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required>
+            <div class="invalid-feedback">Please enter a valid email.
+            </div>
+          </div>
+          <div class="col-12">
+            <label for="msg" class="form-label">Message</label>
+            <textarea class="form-control" id="msg" rows="3" required
+                      minlength="10"></textarea>
+            <div class="invalid-feedback">Message must have at least 10
+              characters.</div>
+          </div>
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary px-4">Send
+              Message</button>
+          </div>
+          <p id="formStatus" class="text-success text-center fw-bold"
+             role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white-50 text-center py-3">
+    <p class="mb-1">Department of CSE, Chitkara University, Punjab</p>
+    <p class="mb-0">&copy; <span id="year">2026</span> Mini Project by
+      Jatin Sharma (B.E. CSE)</p>
+  </footer>
+
+  <!-- Bootstrap JS bundle (navbar toggle) and custom script -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

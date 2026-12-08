@@ -1,0 +1,53 @@
+/* style.css: base, layout and responsive rules in one file
+   (minified copy saved as style.min.css and linked in index.html) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222222; }
+
+/* Sticky header: -webkit- prefix added for Safari support */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  color: white;
+  background: rgba(49, 27, 146, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.site-header h1 { margin: 0; font-size: 1.6rem; }
+.site-header nav { display: flex; gap: 18px; }
+.site-header a { color: white; text-decoration: none; }
+
+/* Images never overflow their container */
+img, video { max-width: 100%; height: auto; display: block; }
+.banner { width: 100%; }
+
+main { padding: 0 5% 20px; }
+
+/* Responsive card grid: number of columns depends on width */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.card { border: 1px solid #dddddd; border-radius: 10px;
+        overflow: hidden; background: #fafafa; }
+.card h3 { margin: 10px 12px 4px; }
+.card p { margin: 0 12px 12px; color: #555555; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; }
+th, td { border: 1px solid #cccccc; padding: 8px 10px;
+         text-align: left; }
+th { background: #ede7f6; }
+
+footer { text-align: center; padding: 15px; background: #eeeeee; }
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; gap: 6px; }
+  .site-header h1 { font-size: 1.3rem; }
+}

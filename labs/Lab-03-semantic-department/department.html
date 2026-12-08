@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Experiment 3: Department webpage using semantic HTML5 elements -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Department of CSE | Chitkara University</title>
+  <!-- Small internal style only to show each semantic area clearly -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header, footer { background-color: #b30000; color: white;
+                     padding: 10px 20px; }
+    nav { background-color: #eeeeee; padding: 10px 20px; }
+    nav a { margin-right: 15px; }
+    main { padding: 0 20px; }
+    aside { float: right; width: 30%; border: 1px solid gray;
+            padding: 10px; margin: 15px 0 10px 15px; }
+    article { border-left: 4px solid #b30000; padding-left: 10px; }
+    footer { clear: both; }
+    footer a { color: white; }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER: introductory content of the page -->
+  <header>
+    <h1>Department of Computer Science and Engineering</h1>
+    <p>Chitkara University School of Engineering and Technology</p>
+  </header>
+
+  <!-- NAV: navigation links -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- MAIN: central content of the page -->
+  <main>
+    <!-- ASIDE: related information shown at the side -->
+    <aside>
+      <h3>Did You Know?</h3>
+      <p>HTML stands for HyperText Markup Language.</p>
+      <h3>Quick Links</h3>
+      <p><a href="#news">Latest News</a></p>
+      <p><a href="#contact">Contact the Department</a></p>
+    </aside>
+
+    <!-- SECTION: one related topic = one section -->
+    <section id="about">
+      <h2>About the Department</h2>
+      <p>The Department of Computer Science and Engineering teaches
+         students how to design, build and maintain software, web
+         applications and computer systems.</p>
+      <figure>
+        <img src="images/lab.png" alt="Students working in computer lab"
+             width="420" height="210">
+        <figcaption>Fig. 1: Computer Laboratory</figcaption>
+      </figure>
+    </section>
+
+    <section id="programmes">
+      <h2>Programmes Offered</h2>
+      <p>Bachelor of Engineering (B.E.) in Computer Science and
+         Engineering.</p>
+    </section>
+
+    <!-- ARTICLE: independent, self-contained content -->
+    <section id="news">
+      <h2>Department News</h2>
+      <article>
+        <h3>HTML5 Workshop for First-Year Students</h3>
+        <p>Posted on
+           <time datetime="2026-10-15">15 October 2026</time></p>
+        <p>Students learnt semantic HTML5 elements by creating their
+           own department webpages.</p>
+      </article>
+      <article>
+        <h3>Coding Club Meeting</h3>
+        <p>Posted on
+           <time datetime="2026-10-20">20 October 2026</time></p>
+        <p>The coding club discussed web hosting and domain names.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- FOOTER: closing information -->
+  <footer id="contact">
+    <p>Chitkara University, Punjab, 140401, India</p>
+    <p>Email:
+       <a href="mailto:cu@chitkara.edu.in">cu@chitkara.edu.in</a></p>
+    <p>&copy; 2026 Department of CSE</p>
+  </footer>
+</body>
+
+</html>
